@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ماشین‌حساب گشتاور موتور</title>
+
+  <style>
+    /* CSS کدهای ماشین‌حساب مسافت را در اینجا کپی کنید */
+        body { direction: rtl; font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #e9efff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .calculator-container { background-color: #ffffff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); width: 400px; max-width: 90%; text-align: center; border: 1px solid #dcdcdc; }
+        h2 { color: #1a2a4b; margin-bottom: 30px; font-size: 1.8rem; font-weight: 700; }
+        .input-group { margin-bottom: 25px; text-align: right; }
+        label { display: block; font-size: 1.1rem; color: #4a5568; margin-bottom: 8px; font-weight: 500; }
+        input { width: 100%; padding: 15px; border: 2px solid #e2e8f0; border-radius: 10px; font-size: 1.1rem; box-sizing: border-box; transition: border-color 0.3s ease, box-shadow 0.3s ease; text-align: left; }
+        input:focus { outline: none; border-color: #4c84ff; box-shadow: 0 0 0 3px rgba(76, 132, 255, 0.2); }
+        button { width: 100%; padding: 18px; border: none; border-radius: 10px; background-color: #4c84ff; color: white; font-size: 1.2rem; font-weight: 600; cursor: pointer; transition: background-color 0.3s ease, transform 0.2s ease; }
+        button:hover { background-color: #3b6ac5; transform: translateY(-2px); }
+        .result-box { margin-top: 30px; padding: 20px; background-color: #f0f4ff; border-radius: 10px; text-align: center; border-left: 5px solid #4c84ff; }
+        h3 { margin: 0 0 10px 0; color: #1a2a4b; font-size: 1.3rem; }
+        #result-text { font-size: 1.5rem; font-weight: bold; color: #4c84ff; transition: color 0.3s ease; }
+  </style>
+
+  
+</head>
+<body>
+  <div class="calculator-container">
+        <h2>ماشین‌حساب گشتاور موتور تک سیلندر</h2>
+        <div class="input-group">
+            <label for="power">توان موتور (اسب بخار):</label>
+            <input type="number" id="power" placeholder="مثال: 5">
+        </div>
+        <div class="input-group">
+            <label for="rpm">دور موتور (RPM):</label>
+            <input type="number" id="rpm" placeholder="مثال: 3600">
+        </div>
+        <button id="calculate-btn">محاسبه گشتاور</button>
+        <div class="result-box">
+            <h3>نتیجه:</h3>
+            <p id="result-text">گشتاور موتور پس از وارد کردن مقادیر، در اینجا نمایش داده می‌شود.</p>
+        </div>
+    </div>
+
+  <script>
+    document.getElementById('calculate-btn').addEventListener('click', function() {
+            const power = parseFloat(document.getElementById('power').value);
+            const rpm = parseFloat(document.getElementById('rpm').value);
+            const resultText = document.getElementById('result-text');
+            if (isNaN(power) || isNaN(rpm) || power <= 0 || rpm <= 0) {
+                resultText.textContent = 'لطفا مقادیر صحیح را وارد کنید.';
+                resultText.style.color = '#dc3545';
+                return;
+            }
+            const torque = (power * 5252) / rpm;
+            resultText.textContent = `گشتاور موتور: ${torque.toFixed(2)} پوند-فوت`;
+            resultText.style.color = '#4c84ff';
+        });
+  </script>
+</body>
+</html>
